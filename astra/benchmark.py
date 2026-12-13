@@ -192,6 +192,8 @@ def run(
         logging.info(
             "Ensemble mode enabled. Will build an ensemble of statistically "
             "equivalent top-n models instead of selecting a single best model."
+            "Secondary metrics will not be considered for model selection, as the ensemble "
+            "is built based on the main metric."
         )
 
     logging.info("Starting benchmarking.")
@@ -607,7 +609,7 @@ def run(
                 ),
             )
             with open(
-                f"results/{name}/best_model{parametric_suffix}.txt",
+                f"results/{name}/best_model{parametric_suffix}{'_repeated' if repeated_CV else ''}.txt",
                 "w",
             ) as f:
                 f.write(f"{best_model}")
